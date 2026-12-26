@@ -3,7 +3,9 @@ question_list = [("What is the best football team in the world?",["Real Madrid",
                  ("What is the best car in the world?",["Benz","BMW","Ferrari"],"A")
                  ]
 option_list = ["A","B","C"]
-count_true = 0
+total_point = 0
+point_True = 10
+point_False = 3
 for question,option,answer in question_list:
     print(question)
     for letter, text in zip(option_list, option):
@@ -14,7 +16,9 @@ for question,option,answer in question_list:
         print("Sorry, not a valid option. Try again")
         user = input("Please choose your answer: ").upper()
     if user == answer:
-        count_true += 1
+        total_point += point_True
+    else:
+        total_point -= point_False
 
-print(f"answer_True:{count_true}\n answer_False:{len(question_list)-count_true}")
+print(f"totall_point:{total_point}")
 
